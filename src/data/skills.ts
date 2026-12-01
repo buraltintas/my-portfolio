@@ -6,15 +6,15 @@ export interface SkillCategory {
 export const skillCategories: SkillCategory[] = [
   {
     title: { en: 'Frontend', tr: 'Frontend' },
-    skills: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'Sass', 'Material UI', 'Styled Components', 'CSS Modules', 'Redux', 'Redux-Saga', 'TanStack Query', 'Zustand', 'Context API', 'Lit', 'Web Components', 'Chrome Extensions (Manifest V3)'],
+    skills: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'Sass', 'Material UI', 'Styled Components', 'CSS Modules', 'Redux', 'Redux-Saga', 'TanStack Query', 'Zustand', 'Context API', 'Formik', 'Yup', 'Lit', 'Web Components', 'Chrome Extensions (Manifest V3)'],
   },
   {
     title: { en: 'Mobile', tr: 'Mobil' },
-    skills: ['React Native', 'Expo', 'Expo Router', 'EAS Build & Submit', 'React Navigation', 'Skia', 'Swift (App Intents, WidgetKit)', 'Kotlin', 'Capacitor', 'On-device ML (Vision, ML Kit)', 'Push Notifications', 'App Store Connect', 'Google Play Console'],
+    skills: ['React Native', 'Expo', 'Expo Router', 'EAS Build & Submit', 'React Navigation', 'Skia', 'Swift & SwiftUI (WidgetKit, App Intents, PencilKit)', 'Kotlin', 'Capacitor', 'On-device ML (Vision, ML Kit)', 'Push Notifications', 'App Store Connect', 'Google Play Console'],
   },
   {
     title: { en: 'Backend & Data', tr: 'Backend & Veri' },
-    skills: ['Go', 'Node.js', 'Express', 'Hono', 'ASP.NET Core', 'Python', 'REST API', 'PostgreSQL', 'PostGIS', 'Neon', 'SQLite', 'Firebase', 'MongoDB'],
+    skills: ['Go', 'Node.js', 'Express', 'Hono', 'ASP.NET Core', 'Python', 'REST API', 'PostgreSQL', 'PostGIS', 'Neon', 'SQLite', 'Firebase (Auth, Firestore, FCM)', 'MongoDB', 'Auth (Apple, Google, email code, passkeys)'],
   },
   {
     title: { en: 'Cloud & DevOps', tr: 'Bulut & DevOps' },
@@ -38,6 +38,6 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     title: { en: 'Other', tr: 'Diğer' },
-    skills: ['Agile / Scrum', 'Jira', 'CI/CD', 'Responsive Design', 'SEO', 'i18n', 'Git Flow', 'Trunk-based Development', 'Domain Driven Design'],
+    skills: ['Agile / Scrum', 'Jira', 'CI/CD', 'Responsive Design', 'SEO', 'i18n', 'Git Flow', 'Trunk-based Development', 'Domain Driven Design', 'Product Design', 'Game Design'],
   },
 ]

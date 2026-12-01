@@ -30,7 +30,9 @@ const copy: Record<'en' | 'tr', Part[][]> = {
       { text: 'Zticky', slug: 'zticky' },
       ', which turns photos and videos into WhatsApp stickers, is on the App Store too. I am now building ',
       { text: 'Notanica', slug: 'notanica' },
-      ', a sheet-music app for iPhone, iPad and Android that reads a printed page and plays it.',
+      ', a sheet-music app for iPhone, iPad and Android that reads a printed page and plays it, and ',
+      { text: 'WeDaily', slug: 'wedaily' },
+      ', an iPhone app where two people share one photo a day.',
     ],
     [
       'I also built the AI video studio behind ',
@@ -75,7 +77,9 @@ const copy: Record<'en' | 'tr', Part[][]> = {
       { text: 'Zticky', slug: 'zticky' },
       " de App Store'da. Şu sıralar basılı notayı okuyup çalan, iPhone, iPad ve Android için bir nota uygulaması olan ",
       { text: 'Notanica', slug: 'notanica' },
-      "'yı geliştiriyorum.",
+      "'yı ve iki kişinin her gün bir fotoğraf paylaştığı iPhone uygulaması ",
+      { text: 'WeDaily', slug: 'wedaily' },
+      "'yi geliştiriyorum.",
     ],
     [
       'Her gün iki dakikalık bir "tarihte bugün" videosu yayınlayan YouTube kanalı ',
