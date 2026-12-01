@@ -2,14 +2,15 @@
 
 import { useLocale } from '@/i18n/useLocale'
 
-export function ImpactHighlights() {
+// Apps and projects are counted from the project files, so the numbers stay current.
+export function ImpactHighlights({ apps, projects }: { apps: number; projects: number }) {
   const { t } = useLocale()
 
   const metrics = [
     { value: '15+', label: t('impact.years') },
     { value: '7+', label: t('impact.production') },
-    { value: '3+', label: t('impact.apps') },
-    { value: '20+', label: t('impact.projects') },
+    { value: String(apps), label: t('impact.apps') },
+    { value: String(projects), label: t('impact.projects') },
   ]
 
   return (

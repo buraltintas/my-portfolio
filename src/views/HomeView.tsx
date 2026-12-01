@@ -8,7 +8,7 @@ import { About } from '@/components/home/About'
 import { LatestWriting } from '@/components/home/LatestWriting'
 import { ContactSection } from '@/components/home/ContactSection'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { getFeaturedProjects, toCard } from '@/lib/projects'
+import { getAllProjects, getFeaturedProjects, toCard } from '@/lib/projects'
 import { homeGraph } from '@/lib/jsonld'
 import { pageMetadata } from '@/lib/seo'
 import { siteConfig } from '@/data/site'
@@ -27,6 +27,9 @@ export function homeMetadata(locale: Locale): Metadata {
 
 export function HomeView({ locale }: { locale: Locale }) {
   const featured = getFeaturedProjects()
+  const all = getAllProjects()
+  // Published apps: live projects with an App Store or Google Play listing.
+  const apps = all.filter((p) => p.status === 'live' && (p.platformUrls.ios || p.platformUrls.android)).length
   const spotlights = featured.filter((p) => p.spotlight).map((p) => toCard(p, locale))
   const cards = featured.filter((p) => !p.spotlight).map((p) => toCard(p, locale))
 
@@ -34,7 +37,7 @@ export function HomeView({ locale }: { locale: Locale }) {
     <>
       <JsonLd graph={homeGraph(locale, siteConfig.title[locale])} />
       <Hero />
-      <ImpactHighlights />
+      <ImpactHighlights apps={apps} projects={all.length} />
       <SelectedWork spotlights={spotlights} projects={cards} />
       <About />
       <ExperienceTimeline />
