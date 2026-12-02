@@ -3,14 +3,15 @@ title:
   en: 'WeDaily'
   tr: 'WeDaily'
 description:
-  en: "An iPhone app in development for two people: each shares one photo a day, and it shows up on the partner's Home Screen widget."
-  tr: "Geliştirilmekte olan, iki kişilik bir iPhone uygulaması: her biri günde bir fotoğraf paylaşır, fotoğraf partnerin ana ekran widget'ında görünür."
+  en: "An iPhone app for two people: each shares one photo a day, and it shows up on the partner's Home Screen widget."
+  tr: "İki kişilik bir iPhone uygulaması: her biri günde bir fotoğraf paylaşır, fotoğraf partnerin ana ekran widget'ında görünür."
 seoTitle:
   en: 'WeDaily — One Photo a Day for Couples'
   tr: 'WeDaily — Çiftler İçin Günde Bir Fotoğraf'
 seoDescription:
-  en: "WeDaily is an iPhone app by Burak Altıntaş for long-distance couples: one photo a day each, shown on the partner's Home Screen widget. Coming soon."
-  tr: "WeDaily, Burak Altıntaş'ın uzak mesafe çiftleri için geliştirdiği iPhone uygulaması: her gün birer fotoğraf, partnerin ana ekran widget'ında. Yakında."
+  en: "WeDaily is an iPhone app by Burak Altıntaş for long-distance couples: one photo a day each, shown on the partner's Home Screen widget. On the App Store."
+  tr: "WeDaily, Burak Altıntaş'ın uzak mesafe çiftleri için geliştirdiği iPhone uygulaması: her gün birer fotoğraf, partnerin ana ekran widget'ında. App Store'da."
+released: '2026-12-01'
 slug: 'wedaily'
 image: '/images/projects/wedaily-promo-en.webp'
 imageTr: '/images/projects/wedaily-promo-tr.webp'
@@ -76,17 +77,16 @@ galleryTr:
     caption:
       en: "A share card for the month."
       tr: "Ay için bir paylaşım kartı."
-platformUrls: {}
-platforms: 'iOS'
+platformUrls:
+  ios: 'https://apps.apple.com/app/wedaily-couples-photo-widget/id6840971700'
 githubUrl: ''
 tech: ['Swift', 'SwiftUI', 'WidgetKit', 'PencilKit', 'TypeScript', 'Cloudflare Workers', 'Firebase', 'Firestore', 'Cloudflare R2']
 featured: true
 order: 8
-status: 'upcoming'
 contentTr: |
   <h2>Genel Bakış</h2>
   <p>WeDaily, ayrı şehirlerde yaşayan iki kişi için bir iPhone uygulaması. Her biriniz günde bir fotoğraf paylaşıyor, istersen kısa bir not ve bir çizimle. Fotoğraf partnerin ana ekranındaki widget'ta görünüyor, gün bitince de ortak bir takvime geçiyor.</p>
-  <p>Dokuz dilde, yakında App Store'da. <a href="/tr/wedaily">Destek sayfasında</a> gizlilik politikası ve kullanım koşulları da var.</p>
+  <p>1 Aralık 2026'dan beri dokuz dilde <a href="https://apps.apple.com/app/wedaily-couples-photo-widget/id6840971700" target="_blank" rel="noopener noreferrer">App Store</a>'da. <a href="/tr/wedaily">Destek sayfasında</a> gizlilik politikası ve kullanım koşulları da var.</p>
 
   <h2>Teknik Yapı</h2>
   <p>Swift ve SwiftUI ile yazılmış yerel bir iPhone uygulaması; ana ekran ve kilit ekranı widget'ları için WidgetKit, çizimler için PencilKit kullanılıyor. Eşleşme, paylaşım ve hesap silme, Firebase üzerinde çalışan ve TypeScript ile yazılmış bir Cloudflare Worker'dan geçiyor. Fotoğraflar Cloudflare R2'de duruyor ve kısa ömürlü bağlantılarla açılıyor. Widget ağa hiç çıkmıyor; uygulamanın bıraktığı şifreli kopyayı okuyor.</p>
@@ -94,7 +94,7 @@ contentTr: |
 
 <h2>Overview</h2>
 <p>WeDaily is an iPhone app for two people who live apart. Each of you shares one photo a day, with a short note and a drawing if you like. The photo shows up on your partner's Home Screen widget, and when the day ends it moves to a shared calendar.</p>
-<p>It is coming soon to the App Store, in nine languages. The <a href="/wedaily">support page</a> also links to the privacy policy and terms.</p>
+<p>It has been on the <a href="https://apps.apple.com/app/wedaily-couples-photo-widget/id6840971700" target="_blank" rel="noopener noreferrer">App Store</a> since 1 December 2026, in nine languages. The <a href="/wedaily">support page</a> also links to the privacy policy and terms.</p>
 
 <h2>Technical Highlights</h2>
 <p>The app is native Swift and SwiftUI, with WidgetKit for the Home Screen and Lock Screen widgets and PencilKit for drawings. Pairing, posting and account deletion go through a Cloudflare Worker written in TypeScript on top of Firebase. Photos live in Cloudflare R2 behind short-lived links. The widget never goes to the network; it reads an encrypted copy the app leaves for it.</p>

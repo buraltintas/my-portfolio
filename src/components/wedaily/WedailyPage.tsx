@@ -60,9 +60,12 @@ const support: { en: Support; tr: Support } = {
   },
 }
 
+// No country in the link, so Apple opens the visitor's own store and language.
+const APP_STORE_URL = 'https://apps.apple.com/app/wedaily-couples-photo-widget/id6840971700'
+
 const ui = {
-  en: { contact: 'Contact', links: 'Related pages', support: 'Support', privacy: 'Privacy Policy', terms: 'Terms of Use' },
-  tr: { contact: 'İletişim', links: 'İlgili sayfalar', support: 'Destek', privacy: 'Gizlilik Politikası', terms: 'Kullanım Koşulları' },
+  en: { download: 'Download on the App Store', contact: 'Contact', links: 'Related pages', support: 'Support', privacy: 'Privacy Policy', terms: 'Terms of Use' },
+  tr: { download: "App Store'dan indir", contact: 'İletişim', links: 'İlgili sayfalar', support: 'Destek', privacy: 'Gizlilik Politikası', terms: 'Kullanım Koşulları' },
 } as const
 
 const hrefs: Record<WedailyPageKind, string> = {
@@ -93,7 +96,15 @@ export function WedailyPage({ kind }: { kind: WedailyPageKind }) {
       {kind === 'support' ? (
         <>
           <h1 className='mb-3 text-3xl font-bold text-white sm:text-4xl'>{support[locale].title}</h1>
-          <p className='mb-8 text-base leading-7 text-slate-300'>{support[locale].intro}</p>
+          <p className='mb-6 text-base leading-7 text-slate-300'>{support[locale].intro}</p>
+          <a
+            href={APP_STORE_URL}
+            target='_blank'
+            rel='noopener noreferrer'
+            className='mb-10 inline-flex items-center rounded-lg bg-blue-600 px-5 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-blue-500'
+          >
+            {labels.download} ↗
+          </a>
           <div className='space-y-5'>
             {support[locale].sections.map((section) => (
               <section
