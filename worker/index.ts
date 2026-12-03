@@ -71,7 +71,7 @@ async function contact(request: Request, env: Env, url: URL): Promise<Response> 
   if (!(await turnstileOk(env.TURNSTILE_SECRET, token, ip))) return json({ ok: false, error: 'captcha' }, 403)
 
   const subject = `${locale === 'tr' ? 'Siteden mesaj' : 'Website message'}: ${name}`
-  const body = [`Name: ${name}`, `Email: ${email}`, `Language: ${locale}`, '', message].join('\n')
+  const body = [`Name: ${name}`, `Email: ${email}`, `Language: ${locale}`, '', message, '', '--', 'Sent from the contact form on burak-altintas.com'].join('\n')
   try {
     await env.MAILER.send(new EmailMessage(env.CONTACT_FROM, env.CONTACT_TO, mime({ from: env.CONTACT_FROM, to: env.CONTACT_TO, replyTo: email, replyName: name, subject, body })))
   } catch (err) {
@@ -92,7 +92,8 @@ async function turnstileOk(secret: string, token: string, ip: string): Promise<b
   return out.success === true
 }
 
-// A plain-text email with UTF-8 headers and body, as Email Workers expects raw MIME.
+// A plain-text email with UTF-8 headers and a quoted-printable body, as Email Workers
+// expects raw MIME. Quoted-printable keeps the text readable to spam filters, unlike base64.
 function mime(m: { from: string; to: string; replyTo: string; replyName: string; subject: string; body: string }): string {
   const domain = m.from.split('@')[1]
   return [
@@ -104,10 +105,36 @@ function mime(m: { from: string; to: string; replyTo: string; replyName: string;
     `Date: ${new Date().toUTCString()}`,
     'MIME-Version: 1.0',
     'Content-Type: text/plain; charset=UTF-8',
-    'Content-Transfer-Encoding: base64',
+    'Content-Transfer-Encoding: quoted-printable',
     '',
-    base64(m.body).replace(/.{76}/g, '$&\r\n'),
+    quotedPrintable(m.body),
   ].join('\r\n')
+}
+
+// RFC 2045: lines of at most 76 characters, "=XX" for bytes outside printable ASCII,
+// for "=" itself, and for a space or tab at the end of a line.
+function quotedPrintable(text: string): string {
+  const encoder = new TextEncoder()
+  return text
+    .split(/\r?\n/)
+    .map((line) => {
+      const bytes = encoder.encode(line)
+      let out = ''
+      let width = 0
+      bytes.forEach((b, i) => {
+        const atEnd = i === bytes.length - 1
+        const literal = (b >= 33 && b <= 126 && b !== 61) || ((b === 32 || b === 9) && !atEnd)
+        const piece = literal ? String.fromCharCode(b) : `=${b.toString(16).toUpperCase().padStart(2, '0')}`
+        if (width + piece.length > 75) {
+          out += '=\r\n'
+          width = 0
+        }
+        out += piece
+        width += piece.length
+      })
+      return out
+    })
+    .join('\r\n')
 }
 
 const word = (s: string) => `=?UTF-8?B?${base64(s)}?=`
