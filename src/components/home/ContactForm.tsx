@@ -118,7 +118,7 @@ export function ContactForm() {
       </div>
       <label className="flex flex-col gap-1.5 text-[15px] text-slate-300">
         {t('contact.form.message')}
-        <textarea name="message" required minLength={10} maxLength={5000} rows={5} className={`${field} resize-y`} />
+        <textarea name="message" required maxLength={5000} rows={5} className={`${field} resize-y`} />
       </label>
       {/* People never see this field; bots fill it in. */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">

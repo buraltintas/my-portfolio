@@ -26,15 +26,17 @@ export default {
   },
 }
 
+const SITE_HOST = 'burak-altintas.com'
 const LIMITS = { name: 100, email: 254, message: 5000, body: 20_000 }
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]{2,}$/
 
 async function contact(request: Request, env: Env, url: URL): Promise<Response> {
   if (request.method !== 'POST') return json({ ok: false, error: 'method_not_allowed' }, 405, { allow: 'POST' })
 
-  // Only this site's own pages may post here.
+  // Only this site's own pages may post here. Netlify still serves visitors whose DNS
+  // has not caught up yet and passes /api/* to workers.dev, so the site's host counts too.
   const origin = request.headers.get('origin')
-  if (origin && new URL(origin).host !== url.host) return json({ ok: false, error: 'forbidden' }, 403)
+  if (origin && ![url.host, SITE_HOST].includes(new URL(origin).host)) return json({ ok: false, error: 'forbidden' }, 403)
 
   const raw = await request.text()
   if (raw.length > LIMITS.body) return json({ ok: false, error: 'too_large' }, 413)
@@ -58,7 +60,7 @@ async function contact(request: Request, env: Env, url: URL): Promise<Response> 
   const invalid = [
     (!name || name.length > LIMITS.name) && 'name',
     (!EMAIL_RE.test(email) || email.length > LIMITS.email) && 'email',
-    (message.length < 10 || message.length > LIMITS.message) && 'message',
+    (!message || message.length > LIMITS.message) && 'message',
   ].filter(Boolean)
   if (invalid.length) return json({ ok: false, error: 'invalid', fields: invalid }, 422)
 

@@ -5,6 +5,14 @@
 [build.environment]
   NODE_VERSION = "20"
 
+# The site now runs on Cloudflare. Until every DNS cache points there, visitors
+# who still land here get the contact API from the Cloudflare Worker.
+[[redirects]]
+  from = "/api/*"
+  to = "https://burak-altintas.notanica.workers.dev/api/:splat"
+  status = 200
+  force = true
+
 # Projects that were removed, sent to what replaced them. Add one here
 # whenever a project's slug is removed or renamed.
 [[redirects]]

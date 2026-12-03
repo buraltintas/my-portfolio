@@ -28,6 +28,12 @@ body {
 }
 
 @layer base {
+  /* Tailwind 4 leaves buttons with the default arrow; show the hand like links do. */
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
   a:focus-visible,
   button:focus-visible {
     outline: 2px solid #93c5fd;

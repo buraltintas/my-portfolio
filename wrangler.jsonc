@@ -6,6 +6,10 @@
   "compatibility_date": "2026-05-01",
   // Requests to the proxied apex go to this worker; www redirects to the apex (a Cloudflare redirect rule).
   "routes": [{ "pattern": "burak-altintas.com/*", "zone_name": "burak-altintas.com" }],
+  // Netlify passes /api/* here for visitors whose DNS still points at it (netlify.toml).
+  // Turn this off once Netlify no longer serves the domain.
+  "workers_dev": true,
+  "preview_urls": false,
   "assets": {
     "directory": "./out",
     "binding": "ASSETS",
