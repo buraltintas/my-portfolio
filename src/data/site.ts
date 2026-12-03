@@ -18,7 +18,10 @@ export const siteConfig = {
   },
   url: 'https://burak-altintas.com',
   image: '/images/me.webp',
-  email: 'burak.altintas@yahoo.com.tr',
+  email: 'hello@burak-altintas.com',
+  // Cloudflare Turnstile site key for the contact form (public; the secret is a
+  // worker secret). Local dev can use the test key 1x00000000000000000000AA.
+  turnstileSiteKey: '0x4AAAAAAGdv0D5QwMCRtfRr',
   socials: {
     github: 'https://github.com/buraltintas',
     linkedin: 'https://www.linkedin.com/in/burak--altintas/',

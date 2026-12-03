@@ -53,6 +53,17 @@ const translations = {
     'contact.title': 'Get In Touch',
     'contact.subtitle':
       'I enjoy building useful products. Write to me if you have one in mind.',
+    'contact.form.label': 'Contact form',
+    'contact.form.name': 'Name',
+    'contact.form.email': 'Email',
+    'contact.form.message': 'Message',
+    'contact.form.send': 'Send message',
+    'contact.form.sending': 'Sending…',
+    'contact.form.sent': 'Thanks, your message is on its way. I will reply by email.',
+    'contact.form.invalid': 'Check the name, email and message. The message needs at least 10 characters.',
+    'contact.form.captcha': 'The spam check did not pass. Try again.',
+    'contact.form.rate': 'Too many messages in a short time. Wait a minute and try again.',
+    'contact.form.error': 'The message could not be sent. Try again, or email me directly.',
 
     // Projects page
     'projects.title': 'All Projects',
@@ -149,6 +160,17 @@ const translations = {
     'contact.title': 'İletişime Geç',
     'contact.subtitle':
       'İşe yarayan ürünler geliştirmeyi seviyorum. Aklınızda bir ürün varsa bana yazın.',
+    'contact.form.label': 'İletişim formu',
+    'contact.form.name': 'Ad',
+    'contact.form.email': 'E-posta',
+    'contact.form.message': 'Mesaj',
+    'contact.form.send': 'Mesajı gönder',
+    'contact.form.sending': 'Gönderiliyor…',
+    'contact.form.sent': 'Teşekkürler, mesajın yola çıktı. E-postayla dönüş yapacağım.',
+    'contact.form.invalid': 'Adı, e-postayı ve mesajı kontrol et. Mesaj en az 10 karakter olmalı.',
+    'contact.form.captcha': 'Spam kontrolü geçilemedi. Yeniden dene.',
+    'contact.form.rate': 'Kısa sürede çok fazla mesaj gönderildi. Bir dakika bekleyip yeniden dene.',
+    'contact.form.error': 'Mesaj gönderilemedi. Yeniden dene ya da doğrudan e-posta at.',
 
     // Projects page
     'projects.title': 'Tüm Projeler',

@@ -1,0 +1,26 @@
+// The site on Cloudflare Workers: static pages from `out/` (run `yarn build` first)
+// and the worker in worker/index.ts for /api/*.
+{
+  "name": "burak-altintas",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-05-01",
+  // Requests to the proxied apex go to this worker; www redirects to the apex (a Cloudflare redirect rule).
+  "routes": [{ "pattern": "burak-altintas.com/*", "zone_name": "burak-altintas.com" }],
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  // Contact form mail goes only to this address, which Email Routing must have verified.
+  "send_email": [{ "name": "MAILER", "destination_address": "burak.altintas@yahoo.com.tr" }],
+  // Five contact messages a minute per IP address.
+  "ratelimits": [{ "name": "CONTACT_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }],
+  "vars": {
+    "CONTACT_FROM": "form@burak-altintas.com",
+    "CONTACT_TO": "burak.altintas@yahoo.com.tr"
+  },
+  // TURNSTILE_SECRET is a secret: `npx wrangler secret put TURNSTILE_SECRET`.
+  "observability": { "enabled": true }
+}
