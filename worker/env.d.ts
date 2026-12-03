@@ -16,3 +16,12 @@ declare module 'cloudflare:email' {
     constructor(from: string, to: string, raw: string)
   }
 }
+
+interface D1PreparedStatement {
+  bind(...values: unknown[]): D1PreparedStatement
+  run(): Promise<unknown>
+}
+
+interface D1Database {
+  prepare(query: string): D1PreparedStatement
+}

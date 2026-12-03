@@ -25,6 +25,9 @@
     "CONTACT_FROM": "form@burak-altintas.com",
     "CONTACT_TO": "burak.altintas@yahoo.com.tr"
   },
+  // Letters to Mars are also kept here; mars-site (~/Documents/mars-site) owns the table
+  // and its migrations and shows the letters on mars.burak-altintas.com/yesil-vadi.
+  "d1_databases": [{ "binding": "MARS_LETTERS", "database_name": "mars-letters", "database_id": "c2639f3d-2267-4c3f-b091-7fa0fbff5ebd" }],
   // TURNSTILE_SECRET is a secret: `npx wrangler secret put TURNSTILE_SECRET`.
   "observability": { "enabled": true }
 }

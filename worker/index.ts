@@ -9,6 +9,8 @@ interface Env {
   CONTACT_FROM: string
   CONTACT_TO: string
   TURNSTILE_SECRET: string
+  // Letters to Mars, shared with the mars-site worker, which shows them on its Yeşil Vadi page.
+  MARS_LETTERS?: D1Database
 }
 
 const json = (body: unknown, status = 200, headers: Record<string, string> = {}) =>
@@ -88,16 +90,42 @@ async function contact(request: Request, env: Env, url: URL): Promise<Response> 
 
   if (!(await turnstileOk(env.TURNSTILE_SECRET, token, ip))) return json({ ok: false, error: 'captcha' }, 403)
 
+  // A letter to Mars goes on the wall of his site at once; the email carries a link to
+  // take it down again.
+  const letter = source === 'mars' ? await saveLetter(env, name, message) : null
+
   const from = SOURCES[source]
   const subject = `${from.subject[locale]}: ${name}`
-  const body = [`Name: ${name}`, `Email: ${email || '-'}`, `Source: ${from.site}`, `Language: ${locale}`, '', message, '', '--', `Sent from the form on ${from.site}`].join('\n')
+  const wall = letter
+    ? ['', `Yeşil Vadi'de: https://${from.site}/yesil-vadi#m-${letter.id}`, `Duvardan kaldırmak için: https://${from.site}/mektup-kaldir?id=${letter.id}&key=${letter.key}`]
+    : []
+  const body = [`Name: ${name}`, `Email: ${email || '-'}`, `Source: ${from.site}`, `Language: ${locale}`, '', message, '', '--', `Sent from the form on ${from.site}`, ...wall].join('\n')
   try {
     await env.MAILER.send(new EmailMessage(env.CONTACT_FROM, env.CONTACT_TO, mime({ from: env.CONTACT_FROM, to: env.CONTACT_TO, replyTo: email || undefined, replyName: name, subject, body })))
   } catch (err) {
     console.error('contact send failed', err)
+    // The sender will try again, so the first copy must not stay on the wall.
+    if (letter) await env.MARS_LETTERS?.prepare('DELETE FROM letters WHERE id = ?').bind(letter.id).run()
     return json({ ok: false, error: 'send_failed' }, 502)
   }
-  return json({ ok: true })
+  return json(letter ? { ok: true, letter: letter.id } : { ok: true })
+}
+
+// Keeps the name and the text only. If the database fails, the letter still reaches
+// Burak by email; it just isn't on the wall.
+async function saveLetter(env: Env, name: string, message: string): Promise<{ id: string; key: string } | null> {
+  if (!env.MARS_LETTERS) return null
+  const id = crypto.randomUUID()
+  const key = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('')
+  try {
+    await env.MARS_LETTERS.prepare('INSERT INTO letters (id, name, message, created_at, remove_key) VALUES (?, ?, ?, ?, ?)')
+      .bind(id, name, message, new Date().toISOString(), key)
+      .run()
+    return { id, key }
+  } catch (err) {
+    console.error('letter save failed', err)
+    return null
+  }
 }
 
 async function turnstileOk(secret: string, token: string, ip: string): Promise<boolean> {

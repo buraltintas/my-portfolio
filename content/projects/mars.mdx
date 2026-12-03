@@ -3,84 +3,88 @@ title:
   en: 'Mars'
   tr: 'Mars'
 description:
-  en: "My son Mars' very first web page, with a countdown to his birth, photos of family and playmates, and a way to send Mars a message."
-  tr: 'Oğlumuz Mars için hazırlanmış ilk web sayfası. Doğuma kalan süreyi, aile ve oyun arkadaşlarını görebilir ve mesaj gönderebilirsiniz.'
+  en: "My son Mars' site: photos straight from Google Drive, his birthdays, a 3D lap around the sun for every year of his life, and Yeşil Vadi, a wall of letters written to him."
+  tr: "Oğlumuz Mars'ın sitesi: Google Drive'dan gelen fotoğraflar, doğum günleri, her yaşını güneşin çevresinde bir tur olarak gösteren 3B yörünge ve ona yazılan mektupların durduğu Yeşil Vadi."
 seoTitle:
-  en: 'Mars — Family Web Page with Birth Countdown'
-  tr: 'Mars — Doğuma Geri Sayımlı Aile Web Sayfası'
+  en: 'Mars — Family Site with Drive Photos and a Wall of Letters'
+  tr: 'Mars — Drive Fotoğraflı ve Mektup Duvarlı Aile Sitesi'
 seoDescription:
-  en: 'Mars is a personal web page Burak Altıntaş built with React for his son, with a birth countdown, family and playmate photos, and a way to message Mars.'
-  tr: "Mars, Burak Altıntaş'ın oğlu için React ile hazırladığı kişisel web sayfası; doğuma kalan süreyi, aile ve oyun arkadaşı fotoğraflarını ve mesaj alanını sunar."
+  en: 'Mars is a family site Burak Altıntaş built for his son on Cloudflare Workers, with photos from Google Drive, a timeline and calendar, a 3D orbit of his age and a wall of letters.'
+  tr: "Mars, Burak Altıntaş'ın oğlu için Cloudflare Workers üzerinde yaptığı aile sitesi; Google Drive fotoğrafları, zaman çizelgesi ve takvim, yaşını gösteren 3B yörünge ve mektup duvarı."
 slug: 'mars'
 image: '/images/projects/mars.webp'
 platformUrls:
-  web: 'https://mars-altintas.netlify.app/'
+  web: 'https://mars.burak-altintas.com/'
 githubUrl: 'https://github.com/buraltintas/mars'
-tech: ['React', 'JavaScript', 'CSS']
+tech: ['JavaScript', 'Three.js', 'Cloudflare Workers', 'Cloudflare D1', 'Google Drive API']
 featured: false
 order: 33
 contentTr: |
   <h2>Genel Bakış</h2>
-  <p>Mars, oğlumuz Mars'ın ilk web sayfası. Sayfayı o doğmadan önce hazırladım.</p>
+  <p>Mars, oğlumuz Mars'ın sitesi. İlk sürümünü o doğmadan önce React ile yapmıştım, içinde doğuma geri sayım vardı. 2026'da siteyi baştan yazdım.</p>
 
   <h2>Problem</h2>
-  <p>Onun için aile fotoğraflarını ve mesajları tek yerde toplayan sade bir sayfa istedim.</p>
+  <p>Fotoğraflar telefonlara ve Drive'a dağılmıştı. Her yeni fotoğraf için siteyi güncellemek istemedim. Aile de Mars'a yazdığı mektupları bir yerde görmek istiyordu.</p>
 
   <h2>Çözüm</h2>
-  <p>Sayfada doğuma kalan süre, aile ve oyun arkadaşlarının fotoğrafları ve Mars'a mesaj bırakma alanı var.</p>
+  <p>Fotoğraflar Google Drive'daki bir klasörden geliyor. Klasöre atılan fotoğraf sitede görünüyor, alt klasörler zaman çizelgesinde birer anı oluyor. Mars'ın her yaşı güneşin çevresinde bir tur olarak 3B çiziliyor. Ona yazılan mektuplar Yeşil Vadi adlı duvarda en yenisi üstte duruyor. Adını Phoenix aracının 2008'de Mars'ta indiği ve içinde mesajlar olan bir diski bıraktığı yerden aldı.</p>
 
   <h2>Benim Rolüm</h2>
   <ul>
-    <li>Frontend geliştirme</li>
+    <li>Tasarım ve geliştirme</li>
     <li>İçerik ve sayfa kurgusu</li>
   </ul>
 
   <h2>Öne Çıkan Özellikler</h2>
   <ul>
-    <li>Doğuma kalan süre</li>
-    <li>Aile ve oyun arkadaşı fotoğrafları</li>
-    <li>Mars'a mesaj gönderme</li>
+    <li>Drive klasöründen kendiliğinden dolan fotoğraf albümü</li>
+    <li>Doğum günleri ve anılar için zaman çizelgesi, fotoğraflı takvim</li>
+    <li>Yaşını güneşin çevresindeki turlarla gösteren 3B yörünge</li>
+    <li>Mars'a mektup formu ve Yeşil Vadi mektup duvarı</li>
   </ul>
 
   <h2>Teknik Öne Çıkanlar</h2>
   <ul>
-    <li>React</li>
-    <li>JavaScript</li>
-    <li>CSS</li>
+    <li>Cloudflare Workers üzerinde statik sayfalar ve küçük bir API</li>
+    <li>Google Drive API, uçta önbellek ve fotoğraf küçültme</li>
+    <li>Three.js ile 3B sahne; WebGL olmayan tarayıcılarda SVG çizim</li>
+    <li>Mektuplar için Cloudflare D1, robotlara karşı Turnstile</li>
   </ul>
 
   <h2>Neden Önemli</h2>
-  <p>Kişisel bir amaçla yapılmış basit bir sayfa.</p>
+  <p>Aile fotoğraf eklemek için onu Drive'a atıyor, başka bir şey yapmıyor. Mars büyüyünce fotoğraflarını ve ona yazılan mektupları tek yerde bulacak.</p>
 ---
 
 <h2>Overview</h2>
-<p>Mars is my son's very first web page. I built it before he was born.</p>
+<p>Mars is my son's site. I built the first version with React before he was born, and it counted down to his birth. In 2026 I rewrote it from scratch.</p>
 
 <h2>Problem</h2>
-<p>I wanted a simple page for him that kept family photos and messages in one place.</p>
+<p>His photos were spread across phones and Drive. I didn't want to update the site for every new photo, and the family wanted somewhere to see the letters they write to him.</p>
 
 <h2>Solution</h2>
-<p>The page has a countdown to his birth, photos of family and playmates, and a way to leave Mars a message.</p>
+<p>Photos come from a Google Drive folder. A photo dropped in the folder shows up on the site, and each subfolder becomes a memory on the timeline. Every year of his life is drawn in 3D as one lap around the sun. Letters to him go on a wall called Yeşil Vadi (Green Valley), newest first. It is named after the place where the Phoenix lander touched down on Mars in 2008, carrying a disc of messages for future visitors.</p>
 
 <h2>My Role</h2>
 <ul>
-  <li>Frontend development</li>
+  <li>Design and development</li>
   <li>Content and page structure</li>
 </ul>
 
 <h2>Key Features</h2>
 <ul>
-  <li>Countdown to his birth</li>
-  <li>Family and playmate photos</li>
-  <li>Leaving Mars a message</li>
+  <li>A photo album that fills itself from a Drive folder</li>
+  <li>A timeline of birthdays and memories, and a calendar of photo days</li>
+  <li>A 3D orbit that shows his age as laps around the sun</li>
+  <li>A letter form and the Yeşil Vadi wall of letters</li>
 </ul>
 
 <h2>Technical Highlights</h2>
 <ul>
-  <li>React</li>
-  <li>JavaScript</li>
-  <li>CSS</li>
+  <li>Static pages and a small API on Cloudflare Workers</li>
+  <li>Google Drive API with edge caching and resized photos</li>
+  <li>A Three.js scene, with an SVG drawing for browsers without WebGL</li>
+  <li>Cloudflare D1 for the letters, with Turnstile against bots</li>
 </ul>
 
 <h2>Why It Matters</h2>
-<p>It is a simple page with a personal purpose.</p>
+<p>To add a photo, the family only drops it into Drive. When Mars grows up, his photos and the letters written to him will be in one place.</p>
