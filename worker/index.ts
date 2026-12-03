@@ -20,13 +20,29 @@ const json = (body: unknown, status = 200, headers: Record<string, string> = {})
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url)
-    if (url.pathname === '/api/contact') return contact(request, env, url)
+    if (url.pathname === '/api/contact') {
+      const origin = request.headers.get('origin') ?? ''
+      const cors: Record<string, string> = CROSS_ORIGINS.includes(origin)
+        ? { 'access-control-allow-origin': origin, 'access-control-allow-methods': 'POST', 'access-control-allow-headers': 'content-type', 'access-control-max-age': '86400', vary: 'origin' }
+        : {}
+      if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors })
+      const res = await contact(request, env, url)
+      for (const [k, v] of Object.entries(cors)) res.headers.set(k, v)
+      return res
+    }
     if (url.pathname.startsWith('/api/')) return json({ ok: false, error: 'not_found' }, 404)
     return env.ASSETS.fetch(request)
   },
 }
 
 const SITE_HOST = 'burak-altintas.com'
+// Other sites of Burak's that post to this API from the browser.
+const CROSS_ORIGINS = ['https://mars.burak-altintas.com']
+// Where a message came from, shown in the email so Burak can tell them apart.
+const SOURCES = {
+  portfolio: { site: 'burak-altintas.com', subject: { en: 'Website message', tr: 'Siteden mesaj' } },
+  mars: { site: 'mars.burak-altintas.com', subject: { en: "Mars'a mektup", tr: "Mars'a mektup" } },
+} as const
 const LIMITS = { name: 100, email: 254, message: 5000, body: 20_000 }
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]{2,}$/
 
@@ -36,7 +52,7 @@ async function contact(request: Request, env: Env, url: URL): Promise<Response> 
   // Only this site's own pages may post here. Netlify still serves visitors whose DNS
   // has not caught up yet and passes /api/* to workers.dev, so the site's host counts too.
   const origin = request.headers.get('origin')
-  if (origin && ![url.host, SITE_HOST].includes(new URL(origin).host)) return json({ ok: false, error: 'forbidden' }, 403)
+  if (origin && ![url.host, SITE_HOST].includes(new URL(origin).host) && !CROSS_ORIGINS.includes(origin)) return json({ ok: false, error: 'forbidden' }, 403)
 
   const raw = await request.text()
   if (raw.length > LIMITS.body) return json({ ok: false, error: 'too_large' }, 413)
@@ -53,13 +69,15 @@ async function contact(request: Request, env: Env, url: URL): Promise<Response> 
   const message = text('message')
   const token = text('token')
   const locale = text('locale') === 'tr' ? 'tr' : 'en'
+  const source = text('source') === 'mars' ? 'mars' : 'portfolio'
 
   // A field people never see; bots fill it. Pretend it worked.
   if (text('website')) return json({ ok: true })
 
   const invalid = [
     (!name || name.length > LIMITS.name) && 'name',
-    (!EMAIL_RE.test(email) || email.length > LIMITS.email) && 'email',
+    // A letter to Mars may come without an email address; a message to Burak may not.
+    ((email || source === 'portfolio') && (!EMAIL_RE.test(email) || email.length > LIMITS.email)) && 'email',
     (!message || message.length > LIMITS.message) && 'message',
   ].filter(Boolean)
   if (invalid.length) return json({ ok: false, error: 'invalid', fields: invalid }, 422)
@@ -70,10 +88,11 @@ async function contact(request: Request, env: Env, url: URL): Promise<Response> 
 
   if (!(await turnstileOk(env.TURNSTILE_SECRET, token, ip))) return json({ ok: false, error: 'captcha' }, 403)
 
-  const subject = `${locale === 'tr' ? 'Siteden mesaj' : 'Website message'}: ${name}`
-  const body = [`Name: ${name}`, `Email: ${email}`, `Language: ${locale}`, '', message, '', '--', 'Sent from the contact form on burak-altintas.com'].join('\n')
+  const from = SOURCES[source]
+  const subject = `${from.subject[locale]}: ${name}`
+  const body = [`Name: ${name}`, `Email: ${email || '-'}`, `Source: ${from.site}`, `Language: ${locale}`, '', message, '', '--', `Sent from the form on ${from.site}`].join('\n')
   try {
-    await env.MAILER.send(new EmailMessage(env.CONTACT_FROM, env.CONTACT_TO, mime({ from: env.CONTACT_FROM, to: env.CONTACT_TO, replyTo: email, replyName: name, subject, body })))
+    await env.MAILER.send(new EmailMessage(env.CONTACT_FROM, env.CONTACT_TO, mime({ from: env.CONTACT_FROM, to: env.CONTACT_TO, replyTo: email || undefined, replyName: name, subject, body })))
   } catch (err) {
     console.error('contact send failed', err)
     return json({ ok: false, error: 'send_failed' }, 502)
@@ -94,12 +113,12 @@ async function turnstileOk(secret: string, token: string, ip: string): Promise<b
 
 // A plain-text email with UTF-8 headers and a quoted-printable body, as Email Workers
 // expects raw MIME. Quoted-printable keeps the text readable to spam filters, unlike base64.
-function mime(m: { from: string; to: string; replyTo: string; replyName: string; subject: string; body: string }): string {
+function mime(m: { from: string; to: string; replyTo?: string; replyName: string; subject: string; body: string }): string {
   const domain = m.from.split('@')[1]
   return [
     `From: ${word('Burak Altıntaş website')} <${m.from}>`,
     `To: <${m.to}>`,
-    `Reply-To: ${word(m.replyName)} <${m.replyTo}>`,
+    ...(m.replyTo ? [`Reply-To: ${word(m.replyName)} <${m.replyTo}>`] : []),
     `Subject: ${word(m.subject)}`,
     `Message-ID: <${crypto.randomUUID()}@${domain}>`,
     `Date: ${new Date().toUTCString()}`,
