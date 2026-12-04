@@ -98,6 +98,7 @@ export function getAllProjects(): Project[] {
         platformUrls: getPlatformUrls(data),
         ...(typeof data.platforms === 'string' && data.platforms ? { platforms: data.platforms } : {}),
         githubUrl: data.githubUrl || '',
+        ...(typeof data.tiktokUrl === 'string' && data.tiktokUrl ? { tiktokUrl: data.tiktokUrl } : {}),
         tech: data.tech || [],
         featured: data.featured || false,
         spotlight: data.spotlight === true,
@@ -139,6 +140,7 @@ export function toCard(project: Project, locale: Locale): ProjectCardData {
     platformUrls: project.platformUrls,
     ...(project.platforms ? { platforms: project.platforms } : {}),
     githubUrl: project.githubUrl,
+    ...(project.tiktokUrl ? { tiktokUrl: project.tiktokUrl } : {}),
     tech: project.tech,
     status: project.status,
   }

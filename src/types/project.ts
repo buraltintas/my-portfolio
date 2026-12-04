@@ -36,6 +36,8 @@ export interface Project {
   /** Platforms label when the links don't show it, e.g. apps not in the stores yet: "iOS, Android". */
   platforms?: string
   githubUrl: string
+  /** The product's own TikTok account. */
+  tiktokUrl?: string
   tech: string[]
   featured: boolean
   /** Shown as a full-width card at the top of Selected Works. */
@@ -58,6 +60,7 @@ export interface ProjectCardData {
   platformUrls: ProjectPlatformUrls
   platforms?: string
   githubUrl: string
+  tiktokUrl?: string
   tech: string[]
   status: ProjectStatus
 }

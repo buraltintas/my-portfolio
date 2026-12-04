@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils'
 import type { Project } from '@/types'
 import { isChromeExtension, isYouTube } from './kinds'
 
-type Linkable = Pick<Project, 'status' | 'platformUrls' | 'githubUrl'>
+type Linkable = Pick<Project, 'status' | 'platformUrls' | 'githubUrl' | 'tiktokUrl'>
 
 interface ProjectLink {
   key: string
@@ -33,6 +33,7 @@ export function useProjectLinks(project: Linkable): ProjectLink[] {
   }
   if (ios) links.push({ key: 'ios', href: ios, label: 'App Store', aria: t('projects.platform.ios') })
   if (android) links.push({ key: 'android', href: android, label: 'Google Play', aria: t('projects.platform.android') })
+  if (project.tiktokUrl) links.push({ key: 'tiktok', href: project.tiktokUrl, label: 'TikTok', aria: t('projects.tiktok') })
   if (project.githubUrl) links.push({ key: 'github', href: project.githubUrl, label: 'GitHub', aria: t('projects.github') })
   return links
 }

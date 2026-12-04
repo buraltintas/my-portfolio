@@ -62,6 +62,7 @@ const support: { en: Support; tr: Support } = {
 
 // No country in the link, so Apple opens the visitor's own store and language.
 const APP_STORE_URL = 'https://apps.apple.com/app/wedaily-couples-photo-widget/id6840971700'
+const TIKTOK_URL = 'https://www.tiktok.com/@wedailyapp'
 
 const ui = {
   en: { download: 'Download on the App Store', contact: 'Contact', links: 'Related pages', support: 'Support', privacy: 'Privacy Policy', terms: 'Terms of Use' },
@@ -97,14 +98,24 @@ export function WedailyPage({ kind }: { kind: WedailyPageKind }) {
         <>
           <h1 className='mb-3 text-3xl font-bold text-white sm:text-4xl'>{support[locale].title}</h1>
           <p className='mb-6 text-base leading-7 text-slate-300'>{support[locale].intro}</p>
-          <a
-            href={APP_STORE_URL}
-            target='_blank'
-            rel='noopener noreferrer'
-            className='mb-10 inline-flex items-center rounded-lg bg-blue-600 px-5 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-blue-500'
-          >
-            {labels.download} ↗
-          </a>
+          <div className='mb-10 flex flex-wrap gap-3'>
+            <a
+              href={APP_STORE_URL}
+              target='_blank'
+              rel='noopener noreferrer'
+              className='inline-flex items-center rounded-lg bg-blue-600 px-5 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-blue-500'
+            >
+              {labels.download} ↗
+            </a>
+            <a
+              href={TIKTOK_URL}
+              target='_blank'
+              rel='noopener noreferrer'
+              className='inline-flex items-center rounded-lg border border-slate-700 px-5 py-3 text-[15px] text-slate-200 transition-colors hover:border-slate-500 hover:text-white'
+            >
+              TikTok ↗
+            </a>
+          </div>
           <div className='space-y-5'>
             {support[locale].sections.map((section) => (
               <section
