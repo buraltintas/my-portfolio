@@ -7,7 +7,7 @@ export function ImpactHighlights({ apps, projects }: { apps: number; projects: n
   const { t } = useLocale()
 
   const metrics = [
-    { value: '15+', label: t('impact.years') },
+    { value: '5+', label: t('impact.years') },
     { value: '7+', label: t('impact.production') },
     { value: String(apps), label: t('impact.apps') },
     { value: String(projects), label: t('impact.projects') },

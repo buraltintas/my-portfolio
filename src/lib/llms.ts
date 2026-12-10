@@ -21,10 +21,12 @@ export function llmsTxt(): string {
     ''
   )
 
+  const experienceLine = (exp: (typeof experiences)[number]) =>
+    `- ${exp.role.en}, ${exp.company} (${exp.period.en})${exp.note ? `. ${exp.note.en}` : ''}: ${exp.description.en}`
   lines.push('## Experience', '')
-  for (const exp of experiences) {
-    lines.push(`- ${exp.role.en}, ${exp.company} (${exp.period.en}): ${exp.description.en}`)
-  }
+  for (const exp of experiences.filter((e) => !e.own)) lines.push(experienceLine(exp))
+  lines.push('', '## Own products', '')
+  for (const exp of experiences.filter((e) => e.own)) lines.push(experienceLine(exp))
   lines.push('')
 
   lines.push('## Education', '')

@@ -40,6 +40,8 @@ export interface Project {
   tiktokUrl?: string
   tech: string[]
   featured: boolean
+  /** Small apps from when I was learning React, listed apart at the bottom. */
+  early?: boolean
   /** Shown as a full-width card at the top of Selected Works. */
   spotlight: boolean
   order: number
@@ -63,4 +65,5 @@ export interface ProjectCardData {
   tiktokUrl?: string
   tech: string[]
   status: ProjectStatus
+  early?: boolean
 }

@@ -13,7 +13,7 @@ const translations = {
     'hero.title': 'Frontend Developer',
     'hero.subtitle.before': 'Frontend Developer at',
     'hero.subtitle.after':
-      '. I build web and mobile apps with React, React Native and Next.js, from the backend to the App Store.',
+      '. I build web and mobile apps with React, React Native and Next.js, from the backend to the App Store. Based in Antalya, Türkiye (UTC+3).',
     'hero.cta.projects': 'View Projects',
     'hero.cta.contact': 'Contact Me',
     'hero.cta.cv': 'Download CV',
@@ -22,7 +22,7 @@ const translations = {
     'impact.production': 'Production Projects',
     'impact.projects': 'Personal Projects',
     'impact.apps': 'Apps Published',
-    'impact.years': 'Years Experience (5+ in software)',
+    'impact.years': 'Years in Software',
     'impact.label': 'Highlights',
 
     // Selected Work
@@ -42,12 +42,14 @@ const translations = {
 
     // Experience
     'experience.title': 'Experience',
+    'experience.own': 'Own Products',
 
     // Education
     'education.title': 'Education',
 
     // Skills
     'skills.title': 'Skills & Tools',
+    'skills.all': 'All skills and tools',
 
     // Contact
     'contact.title': 'Get In Touch',
@@ -78,6 +80,8 @@ const translations = {
     'projects.viewCase': 'View Case Study',
     'projects.backHome': 'Back to Home',
     'projects.backAll': 'All Projects',
+    'projects.early': 'Early Projects',
+    'projects.earlyIntro': 'Small apps I built while learning React.',
     'projects.discontinued': 'Discontinued',
     'projects.discontinuedNote': 'This product was shut down because I was too busy to keep supporting it. The screenshots below show it as it was.',
     'projects.upcoming': 'Coming soon',
@@ -121,7 +125,7 @@ const translations = {
     'hero.title': 'Frontend Developer',
     'hero.subtitle.before': '',
     'hero.subtitle.after':
-      "'da Frontend Developer. React, React Native ve Next.js ile web ve mobil uygulamalar geliştiriyorum; backend'den App Store'a kadar.",
+      "'da Frontend Developer. React, React Native ve Next.js ile web ve mobil uygulamalar geliştiriyorum; backend'den App Store'a kadar. Antalya'da yaşıyorum (UTC+3).",
     'hero.cta.projects': 'Projeleri Gör',
     'hero.cta.contact': 'İletişime Geç',
     'hero.cta.cv': 'CV İndir',
@@ -130,7 +134,7 @@ const translations = {
     'impact.production': 'Production Proje',
     'impact.projects': 'Kişisel Proje',
     'impact.apps': 'Yayınlanan Uygulama',
-    'impact.years': 'Yıl Deneyim (5+ yıl yazılım)',
+    'impact.years': 'Yıl Yazılım Deneyimi',
     'impact.label': 'Rakamlarla',
 
     // Selected Work
@@ -150,12 +154,14 @@ const translations = {
 
     // Experience
     'experience.title': 'Deneyim',
+    'experience.own': 'Kendi Ürünlerim',
 
     // Education
     'education.title': 'Eğitim',
 
     // Skills
     'skills.title': 'Beceriler & Araçlar',
+    'skills.all': 'Tüm beceriler ve araçlar',
 
     // Contact
     'contact.title': 'İletişime Geç',
@@ -186,6 +192,8 @@ const translations = {
     'projects.viewCase': 'Detayları Gör',
     'projects.backHome': 'Ana Sayfaya Dön',
     'projects.backAll': 'Tüm Projeler',
+    'projects.early': 'İlk Projeler',
+    'projects.earlyIntro': 'React öğrenirken yaptığım küçük uygulamalar.',
     'projects.discontinued': 'Kapatıldı',
     'projects.discontinuedNote': 'Bu ürün, yoğunluk sebebiyle destek veremediğim için kapatıldı. Aşağıdaki ekran görüntüleri yayındayken nasıl göründüğünü gösteriyor.',
     'projects.upcoming': 'Yakında',

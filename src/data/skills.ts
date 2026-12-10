@@ -3,6 +3,22 @@ export interface SkillCategory {
   skills: string[]
 }
 
+// What a recruiter should see first; the full list opens below it.
+export const coreSkills = [
+  'TypeScript',
+  'React',
+  'React Native',
+  'Next.js',
+  'Node.js',
+  'Go',
+  'PostgreSQL',
+  'Redux & TanStack Query',
+  'Design systems (Lit, Web Components)',
+  'Jest & Playwright',
+  'Google Cloud Run',
+  'Claude API',
+]
+
 export const skillCategories: SkillCategory[] = [
   {
     title: { en: 'Frontend', tr: 'Frontend' },

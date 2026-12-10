@@ -101,6 +101,7 @@ export function getAllProjects(): Project[] {
         ...(typeof data.tiktokUrl === 'string' && data.tiktokUrl ? { tiktokUrl: data.tiktokUrl } : {}),
         tech: data.tech || [],
         featured: data.featured || false,
+        ...(data.early === true ? { early: true } : {}),
         spotlight: data.spotlight === true,
         order: data.order || 99,
         status: data.status === 'discontinued' || data.status === 'upcoming' ? data.status : 'live',
@@ -143,6 +144,7 @@ export function toCard(project: Project, locale: Locale): ProjectCardData {
     ...(project.tiktokUrl ? { tiktokUrl: project.tiktokUrl } : {}),
     tech: project.tech,
     status: project.status,
+    ...(project.early ? { early: true } : {}),
   }
 }
 
