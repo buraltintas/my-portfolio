@@ -15,7 +15,7 @@ const copy: Record<'en' | 'tr', Part[][]> = {
       "I'm Burak Altıntaş (Burak Altintas without the Turkish letters), a frontend developer. I build web and mobile apps with React, React Native and Next.js, and I often take them from the backend all the way to the App Store.",
     ],
     [
-      'Since June 2022 I have worked on the hospitality products of Protel & Simpra, where I was promoted from junior to frontend developer in January 2025. Today that is mainly Resort Manager and Portal UI, and I have delivered PMS, Loyalty, Simphony Ordering Hub and Simphony Manager App. I built v2 of the shared UiKit and Widget libraries that 6-7 products use, and moved legacy projects to current React, Fastify and TanStack Query. On CheckandPlace, a restaurant reservation platform used in 160+ countries, I built the AI assistant that makes online booking faster and easier.',
+      'Since June 2022 I have worked on the hospitality products of Protel & Simpra, where I was promoted from junior to frontend developer in January 2025. Today that is mainly Protel One and Portal Cloud, and I have delivered PMS, Loyalty, Simphony Ordering Hub and Simphony Manager App. I built v2 of the shared UiKit and Widget libraries that 6-7 products use, and moved legacy projects to current React, Fastify and TanStack Query. On CheckandPlace, a restaurant reservation platform used in 160+ countries, I built the AI assistant that makes online booking faster and easier.',
     ],
     [
       'I also build my own products end to end as a full-stack developer. I founded ',
@@ -63,7 +63,7 @@ const copy: Record<'en' | 'tr', Part[][]> = {
       "Ben Burak Altıntaş, frontend geliştiriciyim. React, React Native ve Next.js ile web ve mobil uygulamalar geliştiriyorum; çoğu zaman backend'den App Store'a kadar işin tamamını üstleniyorum.",
     ],
     [
-      "Haziran 2022'den beri Protel & Simpra'nın misafir ağırlama ürünlerinde çalışıyorum; Ocak 2025'te junior'dan frontend developer pozisyonuna terfi ettim. Bugün başta Resort Manager ve Portal UI'dayım; PMS, Loyalty, Simphony Ordering Hub ve Simphony Manager App projelerini teslim ettim. 6-7 ürünün kullandığı ortak UiKit ve Widget kütüphanelerinin v2'sini geliştirdim, eski projeleri güncel React, Fastify ve TanStack Query'ye taşıdım. 160'tan fazla ülkede kullanılan restoran rezervasyon platformu CheckandPlace'te online rezervasyonu hızlandıran yapay zekâ asistanını geliştirdim.",
+      "Haziran 2022'den beri Protel & Simpra'nın misafir ağırlama ürünlerinde çalışıyorum; Ocak 2025'te junior'dan frontend developer pozisyonuna terfi ettim. Bugün başta Protel One ve Portal Cloud'dayım; PMS, Loyalty, Simphony Ordering Hub ve Simphony Manager App projelerini teslim ettim. 6-7 ürünün kullandığı ortak UiKit ve Widget kütüphanelerinin v2'sini geliştirdim, eski projeleri güncel React, Fastify ve TanStack Query'ye taşıdım. 160'tan fazla ülkede kullanılan restoran rezervasyon platformu CheckandPlace'te online rezervasyonu hızlandıran yapay zekâ asistanını geliştirdim.",
     ],
     [
       "Bunun yanında kendi ürünlerimi full-stack olarak uçtan uca geliştiriyorum. Kredi, kredi kartı, mevduat ve yatırım için iOS, Android ve web'de yayında olan, kredi pazaryeri de içeren ",
