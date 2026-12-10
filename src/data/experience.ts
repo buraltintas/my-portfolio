@@ -100,12 +100,12 @@ export const experiences: Experience[] = [
       tr: 'Kurucu & Full-Stack Developer',
     },
     period: {
-      en: 'Jan 2023 – Present',
-      tr: 'Oca 2023 – Günümüz',
+      en: 'Nov 2021 – Present',
+      tr: 'Kas 2021 – Günümüz',
     },
     description: {
-      en: 'I built Bankacı from scratch and run it end to end. It is an app for loans, credit cards, deposits and investments on iOS, Android and the web (bankaci.app), with calculators, two AI assistants and a loan marketplace that connects borrowers with bankers. It has about 3,000 downloads, a 4.9 App Store rating and 22+ App Store releases since the February 2025 launch. I handle the product, design, the mobile app, the Go backend, the web surfaces and the Google Cloud infrastructure. It earns from Premium subscriptions and ads.',
-      tr: "Bankacı'yı sıfırdan kurdum ve uçtan uca yürütüyorum. Kredi, kredi kartı, mevduat ve yatırım için iOS, Android ve web'de (bankaci.app) yayında bir uygulama; hesaplama araçları, iki yapay zekâ asistanı ve kredi arayanı bankacıyla buluşturan bir kredi pazaryeri var. Yaklaşık 3.000 indirmesi, App Store'da 4,9 puanı ve Şubat 2025'teki çıkışından bu yana 22'den fazla App Store sürümü var. Ürün, tasarım, mobil uygulama, Go backend, web tarafı ve Google Cloud altyapısı bende. Gelirini Premium abonelikler ve reklamlar sağlıyor.",
+      en: 'I built Bankacı from scratch and run it end to end; I started it in November 2021 as a loan calculator on the web. It is an app for loans, credit cards, deposits and investments on iOS, Android and the web (bankaci.app), with calculators, two AI assistants and a loan marketplace that connects borrowers with bankers. It has about 3,000 downloads, a 4.9 App Store rating and 22+ App Store releases since the February 2025 launch. I handle the product, design, the mobile app, the Go backend, the web surfaces and the Google Cloud infrastructure. It earns from Premium subscriptions and ads.',
+      tr: "Bankacı'yı sıfırdan kurdum ve uçtan uca yürütüyorum; Kasım 2021'de webde bir kredi hesaplama aracı olarak başladım. Kredi, kredi kartı, mevduat ve yatırım için iOS, Android ve web'de (bankaci.app) yayında bir uygulama; hesaplama araçları, iki yapay zekâ asistanı ve kredi arayanı bankacıyla buluşturan bir kredi pazaryeri var. Yaklaşık 3.000 indirmesi, App Store'da 4,9 puanı ve Şubat 2025'teki çıkışından bu yana 22'den fazla App Store sürümü var. Ürün, tasarım, mobil uygulama, Go backend, web tarafı ve Google Cloud altyapısı bende. Gelirini Premium abonelikler ve reklamlar sağlıyor.",
     },
     tech: [
       'React Native',
