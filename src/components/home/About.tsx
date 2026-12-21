@@ -26,7 +26,7 @@ const copy: Record<'en' | 'tr', Part[][]> = {
     ],
     [
       { text: 'Casamiyo', slug: 'casamiyo' },
-      ', a building and apartment management app I built with a business partner, is live on the web and the App Store, and its Android app is coming soon. ',
+      ', a building and apartment management app I built with a business partner, is live on the web, the App Store and Google Play. ',
       { text: 'Zticky', slug: 'zticky' },
       ', which turns photos and videos into WhatsApp stickers, ',
       { text: 'WeDaily', slug: 'wedaily' },
@@ -75,7 +75,7 @@ const copy: Record<'en' | 'tr', Part[][]> = {
     [
       'Bir iş ortağıyla birlikte geliştirdiğim site ve apartman yönetimi uygulaması ',
       { text: 'Casamiyo', slug: 'casamiyo' },
-      " web'de ve App Store'da yayında, Android uygulaması da yakında geliyor. Fotoğraf ve videoları WhatsApp çıkartmasına çeviren ",
+      " web'de, App Store'da ve Google Play'de yayında. Fotoğraf ve videoları WhatsApp çıkartmasına çeviren ",
       { text: 'Zticky', slug: 'zticky' },
       ", iki kişinin her gün bir fotoğraf paylaştığı ",
       { text: 'WeDaily', slug: 'wedaily' },
