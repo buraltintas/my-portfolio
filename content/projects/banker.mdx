@@ -3,14 +3,14 @@ title:
   en: 'Bankacı'
   tr: 'Bankacı'
 description:
-  en: 'An iOS, Android and web app for loans, credit cards, deposits and investments, with a loan marketplace that connects borrowers with bankers.'
-  tr: 'Kredi, kredi kartı, mevduat ve yatırım için bir uygulama ve kredi arayanı bankacıyla buluşturan bir kredi pazaryeri. iOS, Android ve web.'
+  en: 'An iOS, Android and web app for loans, credit cards, deposits and investments in five countries, with a loan marketplace that connects borrowers with bankers.'
+  tr: 'Beş ülkede kredi, kredi kartı, mevduat ve yatırım için bir uygulama ve kredi arayanı bankacıyla buluşturan bir kredi pazaryeri. iOS, Android ve web.'
 seoTitle:
   en: 'Bankacı — Loan Calculator & Credit Card Campaigns'
   tr: 'Bankacı — Kredi Hesaplama ve Kart Kampanyaları'
 seoDescription:
-  en: "Bankacı is Burak Altıntaş's iOS, Android and web app for loans, credit cards, deposits and investments, with a loan marketplace. Built with React Native and Go."
-  tr: 'Bankacı: kredi, kredi kartı, mevduat ve yatırım için iOS, Android ve web uygulaması ve kredi pazaryeri. Burak Altıntaş React Native ve Go ile geliştirdi.'
+  en: "Bankacı is Burak Altıntaş's iOS, Android and web app for loans, credit cards, deposits and investments in five countries, with a loan marketplace. Built with React Native and Go."
+  tr: 'Bankacı: beş ülkede kredi, kredi kartı, mevduat ve yatırım için iOS, Android ve web uygulaması ve kredi pazaryeri. Burak Altıntaş React Native ve Go ile geliştirdi.'
 released: '2025-02-26'
 slug: 'banker'
 image: '/images/projects/bankaci-promo-en.webp'
@@ -192,7 +192,8 @@ galleryTr:
 contentTr: |
   <h2>Genel Bakış</h2>
   <p>Bankacı, kredi hesaplayan bankacılar ve kredi arayanlar için bir kredi hesaplama uygulaması olarak başladı; iki taraf da hâlâ aynı hesaplama motorunu kullanıyor. Bankacı müşteriyle görüşmeden önce krediyi hesaplayıp sonucu tek dokunuşla müşterisine gönderiyor, kredi arayan da imzadan önce taksiti ve toplam maliyeti görüyor. Uygulama artık kredi kartı, mevduat ve yatırımı da kapsıyor.</p>
-  <p>Ürün dört parçadan oluşuyor: iOS ve Android uygulaması, bankaci.app, bankaci.app'teki web portalı ve kredi arayanla bankacıyı buluşturan KrediBul (kredibul.bankaci.app). bankaci.app uygulamayı emlak ofislerine ve oto galerilere de öneriyor; onlar da müşteriyle konut ve taşıt kredisinin taksitini hesaplayabiliyor. Uygulama Şubat 2025'ten beri App Store'da, güncel iOS sürümü Kasım 2026'da çıkan 4.5.0.</p>
+  <p>Ürün dört parçadan oluşuyor: iOS ve Android uygulaması, bankaci.app, bankaci.app'teki web portalı ve kredi arayanla bankacıyı buluşturan KrediBul (kredibul.bankaci.app). bankaci.app uygulamayı emlak ofislerine ve oto galerilere de öneriyor; onlar da müşteriyle konut ve taşıt kredisinin taksitini hesaplayabiliyor. Uygulama Şubat 2025'ten beri App Store'da, güncel iOS sürümü Aralık 2026'da çıkan 4.7.0.</p>
+  <p>Bankacı Türkiye'de başladı. Aralık 2026'da bankaci.app Birleşik Krallık, ABD, Almanya ve Birleşik Arap Emirlikleri'nde de açıldı; bu ülkelerin sayfaları İngilizce, Almanca, Arapça ve Türkçe. Her ülkenin kendi hesaplayıcıları var ve hesap, o ülkedeki kredi verenlerin yayımladığı yöntemle yapılıyor. Yerel kredi kurallarını anlatan rehberler de var. Birleşik Krallık, ABD ve Almanya sayfalarında bankaların yayımladığı oranlar ve kart kampanyaları da listeleniyor. KrediBul yalnızca Türkiye'de; aşağıdaki BDDK, TCMB, KKDF ve TEFAS ayrıntıları da Türkiye'ye ait.</p>
 
   <h2>Problem</h2>
   <p>Şubede kredi hesabı çoğu zaman bankanın kendi ekranında yapılıyor. Ödeme planlarını karşılaştırmak, yasal sınırları kontrol etmek ve sonucu müşteriye düzgün bir belgeyle göndermek ayrı ayrı iş. Kredi arayan tarafta taksit, vergiler ve toplam maliyet çoğu zaman imzaya kadar netleşmiyor. Oranlar, mevduat teklifleri ve kart kampanyaları da her bankanın kendi sitesine dağılmış durumda.</p>
@@ -222,7 +223,7 @@ contentTr: |
     <li><strong>Mobil:</strong> Expo, React Native ve TypeScript. Siri için Swift App Intents, iOS widget'ı için WidgetKit ve SwiftUI, Android widget'ı ve uygulama içi güncelleme için Kotlin. WhatsApp'tan paylaşılanlar iOS'ta bir paylaşım uzantısıyla, Android'de paylaşım intent'iyle geliyor. iPhone Duo açıkken uygulama iki sütuna geçiyor: Ana Sayfa solda, açılan sayfa sağda. Hesaplamalar Jest testleriyle korunuyor.</li>
     <li><strong>Tek hesaplama motoru:</strong> TypeScript'le yazılmış hesaplama kodu uygulamada ve web portalında aynı, bu yüzden ikisi de aynı rakamı veriyor. Siri de Swift'te ayrı bir kopya yerine bu motoru JavaScriptCore içinde çalıştırıyor.</li>
     <li><strong>Backend:</strong> Go, HTTP için yalnızca standart kütüphane (net/http) ve PostgreSQL (Neon). Giriş e-posta koduyla.</li>
-    <li><strong>Web:</strong> bankaci.app ve KrediBul Next.js ile yazıldı, sayfalar sunucuda render ediliyor. Her sayfa Türkçe ve İngilizce; yapılandırılmış veri, sitemap ve llms.txt var. Web portalı ise React ve Vite ile yazıldı.</li>
+    <li><strong>Web:</strong> bankaci.app ve KrediBul Next.js ile yazıldı, sayfalar sunucuda render ediliyor. Türkiye sayfaları Türkçe ve İngilizce, diğer ülkelerinki İngilizce, Almanca, Arapça ve Türkçe; yapılandırılmış veri, sitemap ve llms.txt var. Web portalı ise React ve Vite ile yazıldı.</li>
     <li><strong>Altyapı:</strong> Google Cloud Run, Cloud Build (test ve canlı ayrı ortam), Cloud Scheduler, her gün doğrulanan veritabanı yedeği.</li>
     <li><strong>Yapay zekâ:</strong> iki asistan, banka kredi ve mevduat sayfalarının haftalık okuması, WhatsApp okuması ve Belge kontrol Anthropic'in Claude modeliyle çalışıyor. Sayfa metni Claude'a katı bir JSON şemasıyla gidiyor; oranı JavaScript ile çizen sayfalar için ayrı bir headless Chromium servisi var. Mevduat okumasında onaylı sürümden farklı çıkan okuma, ben onaylayana kadar yayına çıkmıyor.</li>
     <li><strong>Diğer:</strong> abonelik için RevenueCat, bildirimler için Expo Push, e-posta için Resend, reklam için AdMob.</li>
@@ -242,7 +243,8 @@ contentTr: |
 
 <h2>Overview</h2>
 <p>Bankacı started as a loan calculator for bankers who price loans and for people looking for one, and both still use the same calculation engine. A banker works out the loan before the meeting and sends the result to the customer in one tap; the borrower sees the instalment and the total cost before signing. The app now covers credit cards, deposits and investments as well.</p>
-<p>The product has four parts: the iOS and Android app, bankaci.app, a web portal on bankaci.app, and KrediBul (kredibul.bankaci.app), which connects borrowers with bankers. bankaci.app also offers the app to estate agencies and car dealerships, so they can work out housing and vehicle loan instalments with their customers. The app has been on the App Store since February 2025, and the current iOS version is 4.5.0, released in November 2026.</p>
+<p>The product has four parts: the iOS and Android app, bankaci.app, a web portal on bankaci.app, and KrediBul (kredibul.bankaci.app), which connects borrowers with bankers. bankaci.app also offers the app to estate agencies and car dealerships, so they can work out housing and vehicle loan instalments with their customers. The app has been on the App Store since February 2025, and the current iOS version is 4.7.0, released in December 2026.</p>
+<p>Bankacı started in Türkiye. In December 2026 bankaci.app opened in the United Kingdom, the United States, Germany and the United Arab Emirates, with pages in English, German, Arabic and Turkish. Each country has its own calculators, which follow the methods its lenders publish, and guides to its loan rules. The UK, US and German pages also list the rates and card campaigns the banks publish. KrediBul runs only in Türkiye, and the BDDK, TCMB, KKDF and TEFAS details below are Türkiye's.</p>
 
 <h2>Problem</h2>
 <p>In a branch, loan figures are usually worked out on the bank's own screen. Comparing payment plans, checking the legal limits and sending the customer a proper document are separate jobs. On the borrower's side, the instalment, the taxes and the total cost often stay unclear until the signature. Rates, deposit offers and card campaigns are spread across each bank's own site.</p>
@@ -272,7 +274,7 @@ contentTr: |
   <li><strong>Mobile:</strong> Expo, React Native and TypeScript. Swift App Intents for Siri, WidgetKit and SwiftUI for the iOS widget, Kotlin for the Android widget and in-app updates. Shares from WhatsApp arrive through a share extension on iOS and a share intent on Android. On an unfolded iPhone Duo the app switches to two columns, with Home on the left and the open page on the right. The calculations are covered by Jest tests.</li>
   <li><strong>One calculation engine:</strong> the TypeScript calculation code is the same in the app and the web portal, so both give the same numbers. Siri runs the same engine inside JavaScriptCore instead of a Swift copy.</li>
   <li><strong>Backend:</strong> Go with only the standard library's net/http for HTTP, and PostgreSQL (Neon). Sign-in with an email code.</li>
-  <li><strong>Web:</strong> bankaci.app and KrediBul are server-rendered Next.js. Every page exists in Turkish and English, with structured data, a sitemap and llms.txt. The web portal is React with Vite.</li>
+  <li><strong>Web:</strong> bankaci.app and KrediBul are server-rendered Next.js. The Türkiye pages are in Turkish and English and the other countries' pages in English, German, Arabic and Turkish, with structured data, a sitemap and llms.txt. The web portal is React with Vite.</li>
   <li><strong>Infrastructure:</strong> Google Cloud Run, Cloud Build with separate test and production environments, Cloud Scheduler, and a database backup that is restored and checked every day.</li>
   <li><strong>AI:</strong> Anthropic's Claude runs both assistants, the weekly reading of the banks' loan and deposit pages, WhatsApp import and Document check. Page text goes to Claude with a strict JSON schema; pages that draw their rates with JavaScript go through a separate headless Chromium service. A deposit reading that differs from the approved version waits for my approval before it goes live.</li>
   <li><strong>Other services:</strong> RevenueCat for subscriptions, Expo Push for notifications, Resend for email, AdMob for ads.</li>

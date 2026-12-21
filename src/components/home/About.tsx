@@ -20,7 +20,7 @@ const copy: Record<'en' | 'tr', Part[][]> = {
     [
       'I also build my own products end to end as a full-stack developer. I founded ',
       { text: 'Bankacı', slug: 'banker' },
-      ', an app for loans, credit cards, deposits and investments with a loan marketplace, on iOS, Android and the web. I run it myself: product, design, the mobile app, the Go backend and the Google Cloud infrastructure. I co-founded ',
+      ', an app for loans, credit cards, deposits and investments with a loan marketplace, on iOS, Android and the web, now in five countries. I run it myself: product, design, the mobile app, the Go backend and the Google Cloud infrastructure. I co-founded ',
       { text: 'Coffee Dictionary', slug: 'coffee-dictionary' },
       ', a coffee glossary on iOS, Android and the web, and I run its whole technical side.',
     ],
@@ -66,7 +66,7 @@ const copy: Record<'en' | 'tr', Part[][]> = {
       "Haziran 2022'den beri Protel & Simpra'nın misafir ağırlama ürünlerinde çalışıyorum; Ocak 2025'te junior'dan frontend developer pozisyonuna terfi ettim. Bugün başta Protel One ve Portal Cloud'dayım; PMS, Loyalty, Simphony Ordering Hub ve Simphony Manager App projelerini teslim ettim. 6-7 ürünün kullandığı ortak UiKit ve Widget kütüphanelerinin v2'sini geliştirdim, eski projeleri güncel React, Fastify ve TanStack Query'ye taşıdım. 160'tan fazla ülkede kullanılan restoran rezervasyon platformu CheckandPlace'te online rezervasyonu hızlandıran yapay zekâ asistanını geliştirdim.",
     ],
     [
-      "Bunun yanında kendi ürünlerimi full-stack olarak uçtan uca geliştiriyorum. Kredi, kredi kartı, mevduat ve yatırım için iOS, Android ve web'de yayında olan, kredi pazaryeri de içeren ",
+      "Bunun yanında kendi ürünlerimi full-stack olarak uçtan uca geliştiriyorum. Beş ülkede kredi, kredi kartı, mevduat ve yatırım için iOS, Android ve web'de yayında olan, kredi pazaryeri de içeren ",
       { text: 'Bankacı', slug: 'banker' },
       "'yı kurdum; ürünü, tasarımı, mobil uygulamayı, Go backend'i ve Google Cloud altyapısını kendim yürütüyorum. iOS, Android ve web'deki kahve sözlüğü ",
       { text: 'Coffee Dictionary', slug: 'coffee-dictionary' },

@@ -102,6 +102,10 @@ function bankaciNode(): Node {
     name: 'Bankacı',
     url: 'https://bankaci.app/',
     founder: ref(ids.person),
+    areaServed: ['Türkiye', 'United Kingdom', 'United States', 'Germany', 'United Arab Emirates'].map((name) => ({
+      '@type': 'Country',
+      name,
+    })),
   }
 }
 
