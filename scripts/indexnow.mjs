@@ -1,6 +1,7 @@
-// Tells IndexNow (Bing, Yandex, Seznam, Naver) that every page in the live
-// sitemap changed. Run after a deploy that changes content:
-//   node scripts/indexnow.mjs
+// Tells IndexNow (Bing, Yandex, Seznam, Naver) which pages changed. Run after
+// a deploy that changes content, naming the changed paths:
+//   node scripts/indexnow.mjs /projects/banker /tr/projects/banker
+// With no paths it sends every page in the live sitemap.
 import { readdirSync } from 'node:fs'
 
 const site = 'https://burak-altintas.com'
@@ -11,8 +12,12 @@ const key = keyFile.slice(0, -4)
 
 const sitemapRes = await fetch(`${site}/sitemap.xml`)
 if (!sitemapRes.ok) throw new Error(`Sitemap: ${sitemapRes.status}`)
-const urlList = [...(await sitemapRes.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
-if (urlList.length === 0) throw new Error('Sitemap has no URLs')
+const listed = [...(await sitemapRes.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
+if (listed.length === 0) throw new Error('Sitemap has no URLs')
+const asked = process.argv.slice(2).map((path) => (path === '/' ? site : `${site}${path}`))
+const unknown = asked.filter((url) => !listed.includes(url))
+if (unknown.length > 0) throw new Error(`Not in the sitemap: ${unknown.join(', ')}`)
+const urlList = asked.length > 0 ? asked : listed
 
 const res = await fetch('https://api.indexnow.org/indexnow', {
   method: 'POST',
