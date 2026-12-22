@@ -112,7 +112,12 @@ export function ProjectDetail({ project, related }: ProjectDetailProps) {
           <p className="max-w-[620px] text-[clamp(18px,2vw,21px)] leading-[1.55] text-slate-300 [text-wrap:pretty]">
             {project.description[locale]}
           </p>
-          {discontinued && <p className="max-w-[620px] text-[15px] text-slate-400">{t('projects.discontinuedNote')}</p>}
+          {discontinued && (
+            <p className="max-w-[620px] text-[15px] text-slate-400">
+              {t('projects.discontinuedNote')}
+              {hasGallery && ` ${t('projects.discontinuedShots')}`}
+            </p>
+          )}
           {upcoming && <p className="max-w-[620px] text-[15px] text-slate-400">{t('projects.upcomingNote')}</p>}
           <ProjectLinks project={project} variant="button" primaryFirst className="pt-1.5" />
         </div>
