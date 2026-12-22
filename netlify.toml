@@ -114,6 +114,16 @@
   status = 301
 
 [[redirects]]
+  from = "/images/projects/bankaci/bankaci-app.jpg"
+  to = "/images/projects/bankaci/2026-12/site-home-tr.webp"
+  status = 301
+
+[[redirects]]
+  from = "/images/projects/bankaci/banka-oranlari.jpg"
+  to = "/images/projects/bankaci/2026-12/site-rates-tr.webp"
+  status = 301
+
+[[redirects]]
   from = "/images/projects/bankaci/ana-sayfa-oranlar.webp"
   to = "/images/projects/bankaci/2026-12/home-tr.webp"
   status = 301
