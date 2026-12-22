@@ -17,6 +17,8 @@ const translations = {
     'hero.cta.projects': 'View Projects',
     'hero.cta.contact': 'Contact Me',
     'hero.cta.cv': 'Download CV',
+    'hero.printer.label': 'A 3D printer prints a pixel-art Burak, who says: builder, solver. Print again',
+    'hero.printer.again': 'Print again',
 
     // Impact
     'impact.production': 'Production Projects',
@@ -130,6 +132,8 @@ const translations = {
     'hero.cta.projects': 'Projeleri Gör',
     'hero.cta.contact': 'İletişime Geç',
     'hero.cta.cv': 'CV İndir',
+    'hero.printer.label': "3D yazıcı piksel piksel Burak'ı basıyor, o da builder, solver diyor. Yeniden bas",
+    'hero.printer.again': 'Yeniden bas',
 
     // Impact
     'impact.production': 'Production Proje',

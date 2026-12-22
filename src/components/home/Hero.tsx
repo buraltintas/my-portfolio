@@ -2,7 +2,7 @@
 
 import { useLocale } from '@/i18n/useLocale'
 import { siteConfig } from '@/data/site'
-import { HeroCanvas } from './HeroCanvas'
+import { HeroPrinter } from './HeroPrinter'
 
 const techChips = ['React', 'React Native', 'Next.js', 'TypeScript', 'Expo', 'Go', 'PostgreSQL']
 
@@ -74,9 +74,7 @@ export function Hero() {
       </div>
 
       <div className="flex items-center justify-center">
-        <div className="h-[260px] w-[260px] sm:h-[320px] sm:w-[320px] md:h-[400px] md:w-[400px] lg:h-[450px] lg:w-[450px]">
-          <HeroCanvas />
-        </div>
+        <HeroPrinter />
       </div>
     </section>
   )
