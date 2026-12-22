@@ -115,32 +115,32 @@
 
 [[redirects]]
   from = "/images/projects/bankaci/ana-sayfa-oranlar.webp"
-  to = "/images/projects/bankaci/home-tr.webp"
+  to = "/images/projects/bankaci/2026-12/home-tr.webp"
   status = 301
 
 [[redirects]]
   from = "/images/projects/bankaci/bireysel-kredi.webp"
-  to = "/images/projects/bankaci/payment-plans-tr.webp"
+  to = "/images/projects/bankaci/2026-12/payment-plans-tr.webp"
   status = 301
 
 [[redirects]]
   from = "/images/projects/bankaci/yedi-odeme-plani.webp"
-  to = "/images/projects/bankaci/payment-plans-tr.webp"
+  to = "/images/projects/bankaci/2026-12/payment-plans-tr.webp"
   status = 301
 
 [[redirects]]
   from = "/images/projects/bankaci/kredi-sonucu.webp"
-  to = "/images/projects/bankaci/loan-result-tr.webp"
+  to = "/images/projects/bankaci/2026-12/loan-result-tr.webp"
   status = 301
 
 [[redirects]]
   from = "/images/projects/bankaci/talepler.webp"
-  to = "/images/projects/bankaci/requests-tr.webp"
+  to = "/images/projects/bankaci/2026-12/requests-tr.webp"
   status = 301
 
 [[redirects]]
   from = "/images/projects/bankaci/widget.webp"
-  to = "/images/projects/bankaci/widget-tr.webp"
+  to = "/images/projects/bankaci/2026-12/widget-tr.webp"
   status = 301
 
 [[redirects]]
