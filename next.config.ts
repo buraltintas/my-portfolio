@@ -8,6 +8,9 @@ const nextConfig: NextConfig = {
   experimental: {
     // English and Turkish have separate root layouts, so the 404 page needs its own.
     globalNotFound: true,
+    // Some company networks let the page through but block its CSS files, so the
+    // styles travel inside the HTML.
+    inlineCss: true,
   },
 }
 
