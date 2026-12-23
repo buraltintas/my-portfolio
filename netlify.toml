@@ -33,6 +33,116 @@
 
 # Casamiyo screenshots replaced by the new app design.
 [[redirects]]
+  from = "/images/projects/casamiyo-promo-en.webp"
+  to = "/images/projects/casamiyo-promo-2026-12-en.webp"
+  status = 301
+
+[[redirects]]
+  from = "/images/projects/og/casamiyo-promo-en.jpg"
+  to = "/images/projects/og/casamiyo-promo-2026-12-en.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/images/projects/casamiyo/summary-en.webp"
+  to = "/images/projects/casamiyo/2026-12/summary-en.webp"
+  status = 301
+
+[[redirects]]
+  from = "/images/projects/casamiyo/ipad-summary-en.webp"
+  to = "/images/projects/casamiyo/2026-12/ipad-summary-en.webp"
+  status = 301
+
+[[redirects]]
+  from = "/images/projects/casamiyo/approvals-en.webp"
+  to = "/images/projects/casamiyo/2026-12/approvals-en.webp"
+  status = 301
+
+[[redirects]]
+  from = "/images/projects/casamiyo/residents-en.webp"
+  to = "/images/projects/casamiyo/2026-12/residents-en.webp"
+  status = 301
+
+[[redirects]]
+  from = "/images/projects/casamiyo/finance-en.webp"
+  to = "/images/projects/casamiyo/2026-12/finance-en.webp"
+  status = 301
+
+[[redirects]]
+  from = "/images/projects/casamiyo/payments-en.webp"
+  to = "/images/projects/casamiyo/2026-12/resident-home-en.webp"
+  status = 301
+
+[[redirects]]
+  from = "/images/projects/casamiyo/upload-receipt-en.webp"
+  to = "/images/projects/casamiyo/2026-12/upload-receipt-en.webp"
+  status = 301
+
+[[redirects]]
+  from = "/images/projects/casamiyo/staff-request-en.webp"
+  to = "/images/projects/casamiyo/2026-12/staff-request-en.webp"
+  status = 301
+
+[[redirects]]
+  from = "/images/projects/casamiyo/menu-en.webp"
+  to = "/images/projects/casamiyo/2026-12/menu-en.webp"
+  status = 301
+
+[[redirects]]
+  from = "/images/projects/casamiyo-promo-tr.webp"
+  to = "/images/projects/casamiyo-promo-2026-12-tr.webp"
+  status = 301
+
+[[redirects]]
+  from = "/images/projects/og/casamiyo-promo-tr.jpg"
+  to = "/images/projects/og/casamiyo-promo-2026-12-tr.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/images/projects/casamiyo/summary-tr.webp"
+  to = "/images/projects/casamiyo/2026-12/summary-tr.webp"
+  status = 301
+
+[[redirects]]
+  from = "/images/projects/casamiyo/ipad-summary-tr.webp"
+  to = "/images/projects/casamiyo/2026-12/ipad-summary-tr.webp"
+  status = 301
+
+[[redirects]]
+  from = "/images/projects/casamiyo/approvals-tr.webp"
+  to = "/images/projects/casamiyo/2026-12/approvals-tr.webp"
+  status = 301
+
+[[redirects]]
+  from = "/images/projects/casamiyo/residents-tr.webp"
+  to = "/images/projects/casamiyo/2026-12/residents-tr.webp"
+  status = 301
+
+[[redirects]]
+  from = "/images/projects/casamiyo/finance-tr.webp"
+  to = "/images/projects/casamiyo/2026-12/finance-tr.webp"
+  status = 301
+
+[[redirects]]
+  from = "/images/projects/casamiyo/payments-tr.webp"
+  to = "/images/projects/casamiyo/2026-12/resident-home-tr.webp"
+  status = 301
+
+[[redirects]]
+  from = "/images/projects/casamiyo/upload-receipt-tr.webp"
+  to = "/images/projects/casamiyo/2026-12/upload-receipt-tr.webp"
+  status = 301
+
+[[redirects]]
+  from = "/images/projects/casamiyo/staff-request-tr.webp"
+  to = "/images/projects/casamiyo/2026-12/staff-request-tr.webp"
+  status = 301
+
+[[redirects]]
+  from = "/images/projects/casamiyo/menu-tr.webp"
+  to = "/images/projects/casamiyo/2026-12/menu-tr.webp"
+  status = 301
+
+[[redirects]]
   from = "/images/projects/casamiyo/landing-en.webp"
   to = "/images/projects/casamiyo/web-en.webp"
   status = 301
@@ -44,52 +154,52 @@
 
 [[redirects]]
   from = "/images/projects/casamiyo/overview-en.webp"
-  to = "/images/projects/casamiyo/summary-en.webp"
+  to = "/images/projects/casamiyo/2026-12/summary-en.webp"
   status = 301
 
 [[redirects]]
   from = "/images/projects/casamiyo/overview-tr.webp"
-  to = "/images/projects/casamiyo/summary-tr.webp"
+  to = "/images/projects/casamiyo/2026-12/summary-tr.webp"
   status = 301
 
 [[redirects]]
   from = "/images/projects/casamiyo/receipt-en.webp"
-  to = "/images/projects/casamiyo/upload-receipt-en.webp"
+  to = "/images/projects/casamiyo/2026-12/upload-receipt-en.webp"
   status = 301
 
 [[redirects]]
   from = "/images/projects/casamiyo/receipt-tr.webp"
-  to = "/images/projects/casamiyo/upload-receipt-tr.webp"
+  to = "/images/projects/casamiyo/2026-12/upload-receipt-tr.webp"
   status = 301
 
 [[redirects]]
   from = "/images/projects/casamiyo/transparency-en.webp"
-  to = "/images/projects/casamiyo/finance-en.webp"
+  to = "/images/projects/casamiyo/2026-12/finance-en.webp"
   status = 301
 
 [[redirects]]
   from = "/images/projects/casamiyo/transparency-tr.webp"
-  to = "/images/projects/casamiyo/finance-tr.webp"
+  to = "/images/projects/casamiyo/2026-12/finance-tr.webp"
   status = 301
 
 [[redirects]]
   from = "/images/projects/casamiyo/requests-en.webp"
-  to = "/images/projects/casamiyo/staff-request-en.webp"
+  to = "/images/projects/casamiyo/2026-12/staff-request-en.webp"
   status = 301
 
 [[redirects]]
   from = "/images/projects/casamiyo/requests-tr.webp"
-  to = "/images/projects/casamiyo/staff-request-tr.webp"
+  to = "/images/projects/casamiyo/2026-12/staff-request-tr.webp"
   status = 301
 
 [[redirects]]
   from = "/images/projects/casamiyo/assistant-en.webp"
-  to = "/images/projects/casamiyo/summary-en.webp"
+  to = "/images/projects/casamiyo/2026-12/summary-en.webp"
   status = 301
 
 [[redirects]]
   from = "/images/projects/casamiyo/assistant-tr.webp"
-  to = "/images/projects/casamiyo/summary-tr.webp"
+  to = "/images/projects/casamiyo/2026-12/summary-tr.webp"
   status = 301
 
 # Images that were replaced by smaller WebP files.
