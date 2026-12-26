@@ -33,6 +33,26 @@
 
 # Casamiyo screenshots replaced by the new app design.
 [[redirects]]
+  from = "/images/projects/aof-sinav-asistani-promo-en.webp"
+  to = "/images/projects/aof-sinav-asistani-promo-2026-12-en.webp"
+  status = 301
+
+[[redirects]]
+  from = "/images/projects/og/aof-sinav-asistani-promo-en.jpg"
+  to = "/images/projects/og/aof-sinav-asistani-promo-2026-12-en.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/images/projects/aof-sinav-asistani-promo-tr.webp"
+  to = "/images/projects/aof-sinav-asistani-promo-2026-12-tr.webp"
+  status = 301
+
+[[redirects]]
+  from = "/images/projects/og/aof-sinav-asistani-promo-tr.jpg"
+  to = "/images/projects/og/aof-sinav-asistani-promo-2026-12-tr.jpg"
+  status = 301
+
+[[redirects]]
   from = "/images/projects/clever-countdown-promo-en.webp"
   to = "/images/projects/clever-countdown-promo-2026-12-en.webp"
   status = 301
