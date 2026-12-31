@@ -1,6 +1,6 @@
 import type { Locale } from '@/i18n/types'
 
-// Pages the Zticky app and its store listings link to: support (the app's home here),
+// Pages the Zticky app and its store listings link to: the app's home here (download and support),
 // privacy and terms. Privacy and terms stay reachable but out of search results.
 function trail(label?: { en: string; tr: string }) {
   return (locale: Locale) =>
@@ -10,10 +10,10 @@ function trail(label?: { en: string; tr: string }) {
 export const ztickyPages = {
   support: {
     path: '/zticky',
-    title: { en: 'Zticky Support', tr: 'Zticky Destek' },
+    title: { en: 'Zticky: Photo Sticker Maker for WhatsApp', tr: 'Zticky: Fotoğraftan WhatsApp Sticker Yapma' },
     description: {
-      en: 'Help for Zticky, the app that turns your photos and videos into WhatsApp sticker packs: quick answers and how to reach support.',
-      tr: "Fotoğraf ve videolarını WhatsApp çıkartma paketine çeviren Zticky için destek: kısa yanıtlar ve destekle iletişim.",
+      en: 'Turn photos, selfies and videos into stickers for WhatsApp and iMessage on your iPhone. Download Zticky, or find help with packs and Pro.',
+      tr: "Fotoğraf, selfie ve videolarını iPhone'unda WhatsApp ve iMessage çıkartmasına çevir. Zticky'yi indir ya da paketler ve Pro için yardım al.",
     },
     index: true,
     trail: trail(),
